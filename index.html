@@ -1,1 +1,451 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost & Found - ศูนย์แจ้งของหายและเก็บได้</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
+    <style>
+        :root {
+            --primary-blue: #007bff;
+            --dark-blue: #0056b3;
+            --light-blue: #e3f2fd;
+            --white: #ffffff;
+            --gray: #6c757d;
+            --bg-color: #f4f9ff;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Prompt', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        .nav-links button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin-left: 1rem;
+            font-size: 1rem;
+            color: var(--gray);
+            transition: 0.3s;
+        }
+
+        .nav-links button:hover, .nav-links button.active {
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+
+        .btn-report {
+            background-color: var(--primary-blue) !important;
+            color: var(--white) !important;
+            padding: 8px 16px;
+            border-radius: 20px;
+        }
+
+        .btn-report:hover {
+            background-color: var(--dark-blue) !important;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 3rem 1rem;
+            background: linear-gradient(135deg, var(--primary-blue), var(--light-blue));
+            color: var(--white);
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Cards Layout */
+        .item-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-header {
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .badge {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge-lost {
+            background-color: #ffebee;
+            color: #c62828;
+        }
+
+        .badge-found {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .card-body {
+            padding: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-blue);
+        }
+
+        .card-info {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-footer {
+            padding: 1rem;
+            background-color: #f8f9fa;
+            text-align: right;
+        }
+
+        .btn-contact {
+            background-color: var(--white);
+            border: 1px solid var(--primary-blue);
+            color: var(--primary-blue);
+            padding: 5px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .btn-contact:hover {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        /* Form Styling */
+        .form-container {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            max-width: 600px;
+            margin: 0 auto;
+            display: none; /* Hidden by default */
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        /* Tabs */
+        .tab-buttons {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            gap: 1rem;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            border: 2px solid var(--primary-blue);
+            background: transparent;
+            color: var(--primary-blue);
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .tab-btn.active {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        /* Sections Visibility */
+        .section-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .section-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="switchTab('home')"><i class="fas fa-search-location"></i> Lost & Found</a>
+            <div class="nav-links">
+                <button onclick="switchTab('home')" class="active">หน้าหลัก</button>
+                <button onclick="switchTab('report')" class="btn-report">+ แจ้งเรื่อง</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div id="home" class="section-content active">
+            <div class="hero">
+                <h1>ศูนย์รวมแจ้งของหาย-เก็บได้</h1>
+                <p>พื้นที่กลางสำหรับช่วยเหลือกันตามหาของหายและส่งคืนเจ้าของ</p>
+            </div>
+
+            <div class="tab-buttons">
+                <button class="tab-btn active" onclick="filterItems('all', this)">ทั้งหมด</button>
+                <button class="tab-btn" onclick="filterItems('lost', this)">ของหาย</button>
+                <button class="tab-btn" onclick="filterItems('found', this)">เก็บได้</button>
+            </div>
+
+            <div class="item-grid" id="itemsContainer">
+                </div>
+        </div>
+
+        <div id="report" class="section-content">
+            <div class="form-container" style="display: block;">
+                <h2 style="text-align: center; margin-bottom: 1.5rem; color: var(--primary-blue);">แจ้งข้อมูล</h2>
+                <form id="reportForm">
+                    <div class="form-group">
+                        <label>ประเภทการแจ้ง</label>
+                        <select class="form-control" id="type" required>
+                            <option value="lost">ประกาศตามหาของหาย (Lost)</option>
+                            <option value="found">แจ้งเก็บของได้ (Found)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>ชื่อสิ่งของ</label>
+                        <input type="text" class="form-control" id="itemName" placeholder="เช่น กระเป๋าสตางค์สีดำ, กุญแจรถ" required>
+                    </div>
+                    <div class="form-group">
+                        <label>สถานที่ (หาย/เก็บได้)</label>
+                        <input type="text" class="form-control" id="location" placeholder="เช่น โรงอาหารตึก 3, ป้ายรถเมล์" required>
+                    </div>
+                    <div class="form-group">
+                        <label>รายละเอียดเพิ่มเติม</label>
+                        <textarea class="form-control" id="description" rows="3" placeholder="ระบุลักษณะเด่น..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>เบอร์ติดต่อ / Line ID</label>
+                        <input type="text" class="form-control" id="contact" placeholder="เพื่อให้ติดต่อกลับได้" required>
+                    </div>
+                    <button type="submit" class="submit-btn">บันทึกข้อมูล</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Mock Data (ข้อมูลตัวอย่าง)
+        let items = [
+            {
+                id: 1,
+                type: 'lost',
+                name: 'iPhone 13 สีขาว',
+                location: 'ห้องสมุด ชั้น 2',
+                date: '18 ก.พ. 2569',
+                description: 'ใส่เคสสีใส มีสติ๊กเกอร์แมว',
+                contact: '081-234-5678'
+            },
+            {
+                id: 2,
+                type: 'found',
+                name: 'กุญแจรถ Honda',
+                location: 'ลานจอดรถโซน A',
+                date: '17 ก.พ. 2569',
+                description: 'มีพวงกุญแจรูปโดราเอมอน',
+                contact: 'Line: found_hub'
+            },
+            {
+                id: 3,
+                type: 'lost',
+                name: 'กระเป๋าสตางค์ Coach',
+                location: 'โรงอาหารกลาง',
+                date: '18 ก.พ. 2569',
+                description: 'สีน้ำตาล ลาย C',
+                contact: '099-999-9999'
+            }
+        ];
+
+        // Function to render items
+        function renderItems(filter = 'all') {
+            const container = document.getElementById('itemsContainer');
+            container.innerHTML = '';
+
+            const filteredItems = filter === 'all' ? items : items.filter(item => item.type === filter);
+
+            filteredItems.forEach(item => {
+                const badgeClass = item.type === 'lost' ? 'badge-lost' : 'badge-found';
+                const typeText = item.type === 'lost' ? 'ตามหา' : 'เจอแล้ว';
+                const icon = item.type === 'lost' ? '<i class="fas fa-search"></i>' : '<i class="fas fa-check-circle"></i>';
+
+                const cardHTML = `
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="badge ${badgeClass}">${icon} ${typeText}</span>
+                            <span style="font-size:0.8rem; color:#888;">${item.date}</span>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">${item.name}</h3>
+                            <p class="card-info"><i class="fas fa-map-marker-alt" style="color:var(--primary-blue)"></i> ${item.location}</p>
+                            <p style="color:#555; margin-top:10px;">${item.description}</p>
+                        </div>
+                        <div class="card-footer">
+                            <a href="#" onclick="alert('ติดต่อ: ${item.contact}')" class="btn-contact">
+                                <i class="fas fa-phone-alt"></i> ติดต่อเจ้าของ
+                            </a>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += cardHTML;
+            });
+        }
+
+        // Handle Tab Switching (Home vs Report)
+        function switchTab(tabId) {
+            // Hide all sections
+            document.querySelectorAll('.section-content').forEach(el => el.classList.remove('active'));
+            // Show selected section
+            document.getElementById(tabId).classList.add('active');
+            
+            // Re-render items if going to home
+            if(tabId === 'home') renderItems();
+        }
+
+        // Handle Filter Buttons
+        function filterItems(type, btnElement) {
+            renderItems(type);
+            // Update active state of buttons
+            document.querySelectorAll('.tab-buttons .tab-btn').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+        }
+
+        // Handle Form Submission
+        document.getElementById('reportForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const newItem = {
+                id: items.length + 1,
+                type: document.getElementById('type').value,
+                name: document.getElementById('itemName').value,
+                location: document.getElementById('location').value,
+                date: new Date().toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit' }),
+                description: document.getElementById('description').value,
+                contact: document.getElementById('contact').value
+            };
+
+            // Add to array (In real app, this would send to a database)
+            items.unshift(newItem);
+
+            alert('บันทึกข้อมูลเรียบร้อยแล้ว!');
+            this.reset();
+            switchTab('home');
+        });
+
+        // Initial Render
+        renderItems();
+
+    </script>
+</body>
+</html>
